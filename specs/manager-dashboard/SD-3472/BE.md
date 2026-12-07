@@ -30,7 +30,8 @@ Backend specification for **SD-3472**.
 - _Outdated on 8 Oct. Previously: "pendingHours is reported so the client can name what is awaiting a decision, and is excluded from capacityUsedHours and from perEngineer hours. Excluded from the arithmetic, disclosed in words."_
 - `pendingHours` is **no longer shown to the client**: the manager card has no pending note. Pending hours stay **excluded from `capacityUsedHours`** and from `perEngineer` hours. The field may stay in the response for internal use, but the manager UI must not render it.
 - `perEngineer` carries **no rate and no earnings** — assert that neither reaches this response (BE-04, BE-08).
-- `overageRate` is the **client-facing blended rate**, at **1.25× for the first three months** of the subscription (BE-06). `configured ÷ (1 + mark-up)` never appears.
+- _Outdated on 7 Dec. Previously: "overageRate is the client-facing blended rate, at 1.25× for the first three months of the subscription (BE-06)."_
+- `overageRate` is the **client-facing blended rate × 1.25, always** (BE-06). `configured ÷ (1 + mark-up)` never appears.
 - `overagesAgreedHours` renders under the label **OVERAGES AGREED**; it is the **Authorised Total Overage** granted on Internal (SD-3465). It **replaces the 20% tolerance rather than stacking on it** — a 160h plan with a 40h block accepts **200h**, not 232h.
 - The grant **holds for the whole final day** of the period and lapses after it, so end-of-period billing settles against the hours actually authorised.
 - `unlimitedOverage: true` → the client renders the overage figures as uncapped; no ceiling is implied.

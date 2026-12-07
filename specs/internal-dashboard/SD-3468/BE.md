@@ -81,7 +81,7 @@ The three-day window between the cut-off and the close is deliberate: it gives t
 - **One generator per report**, called by both the scheduled job and the on-demand endpoint — never two code paths.
 - Re-running a **closed** period returns a **byte-identical** file and sends nothing (§G5).
 - Only **approved** hours are counted; pending-approval hours are excluded, as everywhere else.
-- Supplier amounts use `configured ÷ (1 + mark-up)` (BE-08); client amounts use the configured blended rate, overage at 1.25× for the first 3 months (BE-06). The two rates are never mixed.
+- Supplier amounts use `configured ÷ (1 + mark-up)` (BE-08); client amounts use the configured blended rate, overage always at 1.25× (BE-06). _Outdated on 7 Dec. Previously: "overage at 1.25× for the first 3 months (BE-06)."_ The two rates are never mixed.
 - No currency is ever converted; mixed-currency periods total **per currency**.
 
 ## No carry-over
@@ -146,3 +146,22 @@ The reports author nothing; every figure is read from the surface that owns it.
 - **Client billing** keeps the bench's own period (BE-02, BE-03): a first-period bench is billed once, at the close of its first period.
 - Example: bench starts 10 Oct. October close → supplier rows for 10–31 Oct, no client billing row. November close → supplier rows for 1–30 Nov and one client billing row for 10 Oct – 30 Nov.
 - Test: the Oct and Nov supplier rows for that bench sum to the hours on its first client billing row.
+
+## Change on 4 Nov: client billing uses the bench's currency (SD-3623)
+
+- _Outdated on 4 Nov. Previously: client-side currency came only from the Zoho client record (INT-2)._
+- The **Client Billing** report bills each bench in the **Currency set on that bench in Manage Subscription**. That overrides the Zoho client currency for the bench.
+- The Payroll Checklist's **client** columns (Client Subscription, Client Overage) use the same bench currency.
+- No conversion. Totals are **per currency**, per client and in the grand total.
+- A change applies from the current period onward. Closed periods keep the currency they were billed in.
+- **Supplier side unchanged:** SFM Supplier Upload `CURRENCY`/`FAMOUNT`, the Payroll Checklist supplier columns and Engineer Invoicing keep the engineer's own invoice currency.
+- Test: a client with one EUR bench and one GBP bench → two Client Billing rows, in EUR and GBP, with separate totals.
+
+
+## Hours type columns (added 7 Dec 2026)
+Source: `specs/hours-type/REQUIREMENTS.md` §4. Agreed with John. Work item: **SD-3668** (epic SD-3665).
+- **Client Billing:** add **On Call Hours** and **Emergency Hours** after Capacity Hours Worked. Capacity Hours Worked remains the total and **includes** them.
+- **Engineer Invoicing:** the hours column becomes **Normal Hours**, **On Call Hours**, **Emergency Hours**. They sum to the total hours; earnings stay total hours × rate.
+- Values come from the work log entry's hours type (`normal` default, `on_call`, `emergency`), counted (approved / auto-approved) hours only.
+- Numeric cells; **0, never blank**. On-demand downloads show data to date.
+- Payroll Checklist and SFM Supplier Upload unchanged.

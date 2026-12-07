@@ -65,7 +65,7 @@ A bench with **unlimited overage sends nothing** at any ceiling. There is no thr
 | Capacity plan and period | `includedHours` + per-bench period (SD-3459) | Bench page, benches list, Internal, Channel page |
 | Hours used | **Approved** work logs only | Every capacity figure on every dashboard |
 | Overage state and authorised total | Bench overage settings (SD-3465, BE-11) | Internal bench entry, Manager bench page |
-| Overage rate | Blended rate, ×1.25 in the first 3 months (BE-06) | Internal bench entry, billing history |
+| Overage rate | Blended rate, ×1.25 always (BE-06; outdated on 7 Dec: previously "×1.25 in the first 3 months") | Internal bench entry, billing history |
 | "Overages agreed" | Authorised total where set, else the 20% tolerance (BE-13) | Approval-required email, Internal bench entry |
 
 **Acceptance criteria**

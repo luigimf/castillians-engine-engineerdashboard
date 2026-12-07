@@ -82,7 +82,8 @@ The capacity bar is the shared `CapacityBarComponent` from SD-3470 — same band
 
 - Hour values are **bare integers** — no `h` suffix.
 - `OVERAGES AGREED`, `OVERAGES USED` and `OVERAGE RATE` each carry an **info tooltip**, one sentence each. The tooltip is a **button**, not hover-only — it must be reachable on touch.
-- **Overage Rate is the blended client rate**, at **1.25× for the first three months** (BE-06). The engineer-facing rate and mark-up never appear on this page.
+- _Outdated on 7 Dec. Previously: "Overage Rate is the blended client rate, at 1.25× for the first three months (BE-06)."_
+- **Overage Rate is the blended client rate × 1.25, always** (BE-06). The tooltip no longer mentions a three-month window or the bench's month. The engineer-facing rate and mark-up never appear on this page.
 - Bar beneath: **up to 320px wide and free to shrink**, 8px track, 4px radius, percentage at Bricolage 22px/700 beside it, and a **plain-English sentence** under it describing where the bench stands.
 
 _Outdated on 11 Sep. Previously: "Bar beneath: 233px wide, 8px track, 4px radius, percentage at Bricolage 22px/700 beside it, and a plain-English sentence under it describing where the bench stands." — a fixed 233px left no room for the button beside it on a narrow viewport._

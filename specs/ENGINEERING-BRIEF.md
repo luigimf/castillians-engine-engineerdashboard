@@ -20,6 +20,7 @@ These are the existing systems the prototype's data must read from and write bac
 |---|---|---|---|
 | INT-1 | Zoho CRM | Client record → `Parent Brand` | Read → builds the channel hierarchy |
 | INT-2 | Zoho CRM | Client record → currency field | Read → drives all money formatting |
+| INT-2a | Internal Dashboard | Manage Subscription → bench Currency (added 4 Nov, SD-3623) | Overrides INT-2 for that bench: drives the Manager dashboard money and Client Billing for it |
 | INT-3 | Zoho CRM | Client record → client type (SI, VAD/VAR, Enterprise) | Read → tags on the Channel page |
 | INT-3b | Zoho CRM | Client record → finance block: Client Code, VBench Code, Entity Code, SFM A/C, Nominal Account (subscription + overage), VAT Code | Read → month-end finance export (BE-23) |
 | INT-3c | SFM | Supplier record → Company Name, SFM A/C, Nominal Account, VAT Code, Payment Type, IBAN, BIC | Read → month-end finance export (BE-23) |
@@ -109,14 +110,16 @@ Hours logged above the period capacity become purchased hours.
 - The derived value **writes back to the `Purchased Hours` field** in the Manage Subscription modal (INT-6). That field is the billing record — it is not separately keyed in.
 - A bench at or under capacity writes `0`.
 
-### BE-06 — First-3-months overage multiplier
-For the first three months of a subscription, overage hours bill at **1.25 ×** the configured blended rate.
+### BE-06 — Overage multiplier
+_Outdated on 7 Dec. Previously: "First-3-months overage multiplier. For the first three months of a subscription, overage hours bill at 1.25 × the configured blended rate." Acceptance criteria previously included "The multiplier and the three-month window are configurable constants, not literals in code" and "Month 4 onwards, overage bills at 1.0 ×."_
+
+Confirmed with John (Finance), 7 Dec 2026: overage hours **always** bill at **1.25 ×** the configured blended rate, for the life of the subscription. There is no three-month window and no 1.0 × rate. Work item to follow.
 
 **Acceptance criteria**
-- The multiplier and the three-month window are **configurable constants**, not literals in code.
-- Month 4 onwards, overage bills at 1.0 ×.
-- Any surface labelled **"Overage rate"** shows the *multiplied* figure (rate × 1.25 while in the promo window), not the raw configured blended rate. The raw rate is only shown where the label says "Blended Hourly Rate".
-- Finance signs off the rule before release (see Risks).
+- The multiplier is a **configurable constant**, not a literal in code. There is no time window.
+- Overage bills at 1.25 × in every month of the subscription, including month 4 onwards.
+- Any surface labelled **"Overage rate"** shows the *multiplied* figure (rate × 1.25), not the raw configured blended rate. The raw rate is only shown where the label says "Blended Hourly Rate".
+- Finance signed off the rule on 7 Dec 2026 (John).
 
 ### BE-07 — Auto-renew date, **per Virtual Bench**
 
@@ -458,7 +461,7 @@ Zoho supplies the *static* finance attributes above. Everything period-specific 
 | bench type | Bench record |
 | Subscription Rate, capacity plan | Manage Subscription (INT-5) |
 | Supplier Rate (engineer-facing) | Configured rate ÷ (1 + mark-up), BE-08 |
-| Overage Rate, 1st-month multiplier | BE-05, BE-06 |
+| Overage Rate (always 1.25 ×) | BE-05, BE-06 |
 | Normal Hours, Overage Hours | Approved work logs, split at 100% of plan |
 | Invoice Contractor, Client Subscription, Client Overage | Computed amounts |
 | Period start and end | Per-bench cycle (BE-02, BE-07) |
@@ -949,7 +952,7 @@ Everything else (Card, Input, Select, Button, StatusBadge, Avatar, SkillTag, Toa
 ## Risks
 
 - **Zoho hierarchy sync** (BE / INT-1) is the least specified area — infinite nesting and parent reassignment need their own spike.
-- **Pro-rating and the ×1.25 multiplier** (BE-03, BE-06) directly affect invoices. Finance must sign off the rules before build.
+- **Pro-rating** (BE-03) directly affects invoices. Finance must sign off the rule before build. The ×1.25 overage multiplier (BE-06) was confirmed by John on 7 Dec: it always applies.
 - **Shared-bench concurrency** (BE-14) needs server-side capacity checks; a client-side guard will let double-submissions through.
 - **The billing floor** (BE-04) is commercially sensitive. Confirm no API response leaks the capacity-vs-logged difference to client-facing dashboards.
 
