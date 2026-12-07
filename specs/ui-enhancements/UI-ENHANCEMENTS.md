@@ -133,6 +133,7 @@ Prototype: `Engineer Card - Trust Rating.dc.html` (top two sections). Shell, ava
 ---
 
 ## Change log
+- **2026-12-07:** Engineer Work Log → Overview: info tooltip on HOURLY RATE (<currency>), standard 18px tip dot; also aligns the Overview titles. Copy in `specs/hours-type/SD-3666/FE.md` (SD-3666).
 - **2026-12-07:** Hours type raised in Jira: epic SD-3665 (SD-3666 field, SD-3667 labels, SD-3668 report columns). Label text "On Call" / "Emergency".
 - **2026-12-07:** Hours type reporting changed: the separate On call & Emergency month-end email/report is removed. Client Billing gains On Call Hours + Emergency Hours (included in the total); Engineer Invoicing splits hours into Normal / On Call / Emergency. 0 not blank; on-demand downloads to date. Spec: `repo/specs/hours-type/REQUIREMENTS.md` §4, SD-3468 BE.
 - **2026-12-07:** Overage rate (BE-06) corrected with John: overage hours **always** bill at 1.25× the blended rate. The first-3-months window and the 1.0× rate from month 4 are removed. Manager bench page Overage Rate tooltip now reads "They cost 1.25x the hourly rate, so they bill at … / h." Specs updated (Brief BE-06, SD-3468 BE, SD-3472 FE/BE, SD-3495 FE), old wording kept as Outdated. Work item to follow.

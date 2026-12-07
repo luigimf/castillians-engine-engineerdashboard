@@ -39,6 +39,12 @@ emergency → "Emergency"
 ```
 Unknown values fall back to the raw value. Never crash.
 
+## Overview card: Hourly rate tooltip (added 7 Dec)
+- Engineer → Work Log → Overview: add an info tooltip to **HOURLY RATE (<currency>)**, same component and style as the HOURS REMAINING / HOURS LOGGED tooltips (18px grey "i" dot, 6px gap after the title, hover #9C9C9C, tooltip on hover/focus).
+- Copy: "Your agreed hourly rate for this bench, paid in this currency. If your contract covers On Call or Emergency hours, our team will make any pay adjustments for you."
+- The currency in the title stays the bench's currency (unchanged).
+- Side effect: the title row now matches the height of the titles that already have a dot, so all Overview values line up.
+
 ## Out of scope
 Entry labels in lists (SD-3667), reports (SD-3668), Invoices page (no change).
 
@@ -51,3 +57,4 @@ Entry labels in lists (SD-3667), reports (SD-3668), Invoices page (no change).
 6. Dropdown closes on outside click and Esc; keyboard focusable.
 7. Closed-period entry: type is read-only, like hours.
 8. Overage note / blocking note behave exactly as for Normal hours.
+9. Hover / focus the "i" beside HOURLY RATE: tooltip shows the copy above; values on the row are aligned.

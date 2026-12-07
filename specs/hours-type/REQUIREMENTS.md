@@ -10,6 +10,9 @@ Replaces the earlier overage-rates / On Call rates proposal (withdrawn 4 Dec): *
 - Engineers can change the type when editing an entry, within the same editing rules as hours and description (locked once the billing period closes).
 - Edit history records the change as its own diff, e.g. *Edited: Hours type changed. Hours type: Normal → On Call.* An entry created as On Call / Emergency shows it in the Created line: *4 hours logged (On Call)*.
 
+### Hourly rate tooltip
+- Work Log → Overview → **HOURLY RATE (<currency>)** gets an info tooltip: "Your agreed hourly rate for this bench, paid in this currency. If your contract covers On Call or Emergency hours, our team will make any pay adjustments for you." (SD-3666.)
+
 ## 2. Labels
 - Entries tagged **On Call** or **Emergency** show a red label (StatusBadge, danger) beside the approval label (Auto-approved / Manually approved / Approval required).
 - **Normal shows no label.**
@@ -53,6 +56,7 @@ Replaced the same day (John): **no separate email or report.** The hours type is
 7. Edit an entry's type and re-download: the columns move accordingly.
 
 ## Change log
+- **2026-12-07:** Hourly rate tooltip added to the engineer Overview card (SD-3666).
 - **2026-12-07:** Jira epic SD-3665 created with SD-3666, SD-3667, SD-3668 (Castillians Engine release, Patrick, Highest / p1). Per-story FE/BE specs added. Label text standardised to "On Call".
 - **2026-12-07:** Separate month-end email and report removed. On Call / Emergency Hours added as columns to Client Billing (included in the total) and Engineer Invoicing (Normal / On Call / Emergency replaces the hours column). Zeros shown as 0. On-demand downloads show data to date.
 - **2026-12-07:** Created. Agreed with John: hours type tag (Normal default, On Call, Emergency), red labels, no rates, no Invoices page change, monthly report to Shared Services + John.
