@@ -6,6 +6,7 @@ Epic SD-3670. Supersedes the SD-3468 BE "first period billed once at close" rule
 - First period (definition): activation date → last day of the following month.
 - Start month: value = plan × f, where f = (days in month − start day + 1) ÷ days in month. Round to 2 dp.
 - Every later month: the full plan (Manage Subscription).
+- **Start on the 1st** (added 11 Dec): no pro-rata and no extended first period — the start month is the full plan (e.g. Back End starting 1 Jan: 20h, EUR 2,880.00) and every month after is the same.
 - Months before activation: 0.
 - Worked example, Back End (EUR 2,880 / 20h, activated 26 Nov 2026, f = 5/30):
   - 2026-11: 3.33h, EUR 480.00
@@ -27,6 +28,7 @@ Epic SD-3670. Supersedes the SD-3468 BE "first period billed once at close" rule
 - Numeric cells, 0 never blank. On-demand = data to date. Closed months re-run byte-identical.
 
 ## Tests
+0. Bench starting on the 1st → full plan in its start month (no pro-rata).
 1. Back End, Nov 2026 → Subscribed Hours 3.33, Subscription 480.00.
 2. Back End, Dec 2026 → 20, 2,880.00.
 3. Bench activated on the 1st → full plan in its start month.

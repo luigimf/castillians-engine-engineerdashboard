@@ -6,7 +6,8 @@ Epic **SD-3670**. Agreed with Matthew and John, 11 Dec 2026.
 - Engineer Invoicing and SFM Supplier Upload: **no change**.
 
 ## Rule (calendar month, pro-rated in the start month)
-- First period (definition): activation date → last day of the following month.
+- First period (definition): activation date → last day of the following month — **only for a mid-month start.** A subscription starting on the **1st** has no pro-rata and no extended first period: every month, from the first, is a plain calendar month at the full plan.
+- Reports are per calendar month (SD-3671, SD-3672), so the first period only affects display (period labels, pro-rata tooltips, manager card SD-3669), never which month hours or billing fall in.
 - Start month: value = plan × f, where f = (days in month − start day + 1) ÷ days in month. Round to 2 dp.
 - Every later month: the full plan (Manage Subscription).
 - Months before activation: 0.
@@ -18,4 +19,5 @@ Epic **SD-3670**. Agreed with Matthew and John, 11 Dec 2026.
 Prototype: `prototype/index.html` → Internal → Channel & Billing → Download a report. Helper `monthPlan(vb, k)` in the logic class implements the rule.
 
 ## Change log
+- **2026-12-11:** Clarified: a start on the 1st has no extended first period (plain calendar months). Prototype `cycleFor` updated. SD-3673 corrected.
 - **2026-12-11:** Created.
