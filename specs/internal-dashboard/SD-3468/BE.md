@@ -165,3 +165,7 @@ Source: `specs/hours-type/REQUIREMENTS.md` §4. Agreed with John. Work item: **S
 - Values come from the work log entry's hours type (`normal` default, `on_call`, `emergency`), counted (approved / auto-approved) hours only.
 - Numeric cells; **0, never blank**. On-demand downloads show data to date.
 - Payroll Checklist and SFM Supplier Upload unchanged.
+
+
+## Calendar-month pro-rata (11 Dec 2026)
+_Outdated on 11 Dec for Client Billing: the change of 29 Oct ("a first-period bench has no row in its start month; one row at the close covering the whole first period")._ Client Billing and Payroll Checklist now report each calendar month, pro-rated in the start month. Client Billing's Capacity Hours Worked is renamed Normal Hours (Normal-tagged only). See `specs/finance-reports-11dec/` (SD-3670, SD-3671, SD-3672).
